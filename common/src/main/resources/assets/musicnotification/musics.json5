@@ -737,7 +737,7 @@
 	//? if 26.4 {
 	"minecraft:records/flurry": {
 		"album": "Deep Freeze",
-		"track": 6,
+		"track": 1,
 		"author": "Hyper Potion",
 		"cover": "deep_freeze",
 		"customId": "minecraft:music_disc.flurry",
