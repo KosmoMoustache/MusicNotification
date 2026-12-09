@@ -15,10 +15,10 @@ import net.minecraft.resources.Identifier;
 
 public class JukeboxTabButton extends TabButton {
 	private final WidgetSprites sprites = new WidgetSprites(
-		Identifier.withDefaultNamespace("friends/button"),
-		Identifier.withDefaultNamespace("friends/button_disabled"),
-		Identifier.withDefaultNamespace("friends/button_highlighted"),
-		Identifier.withDefaultNamespace("friends/button_highlighted")
+		Identifier.fromNamespaceAndPath(MusicNotificationClient.MOD_ID, "jukebox/tab_selected"),
+		Identifier.fromNamespaceAndPath(MusicNotificationClient.MOD_ID, "jukebox/tab"),
+		Identifier.fromNamespaceAndPath(MusicNotificationClient.MOD_ID, "jukebox/tab_focused"),
+		Identifier.fromNamespaceAndPath(MusicNotificationClient.MOD_ID, "jukebox/tab_highlighted")
 	);
 
 	public JukeboxTabButton(TabManager tabManager, Tab tab, int width, int height, Component label) {
