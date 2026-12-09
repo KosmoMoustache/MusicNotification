@@ -21,6 +21,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+## [3.5.0-pre] - TBD
+
+- Adds support for Minecraft 26.4
+
 ## [3.4.0] - 03/10/2026
 
 - (Jukebox) Keybind is now unassigned by default
