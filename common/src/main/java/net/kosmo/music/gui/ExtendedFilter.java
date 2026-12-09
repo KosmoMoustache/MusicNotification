@@ -111,9 +111,8 @@ public class ExtendedFilter extends MeAbstractContainerWidget {
 
 	@Override
 	//~ if >26 renderWidget -> extractWidgetRenderState
-	protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-		//~ if >=26 render -> extractRenderState
-		this.children.forEach(widget -> widget.extractRenderState(graphics, mouseX, mouseY, delta));
+	protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+		this.children.forEach(widget -> widget.extractRenderState(graphics));
 	}
 
 	@Override

@@ -56,13 +56,12 @@ public class MusicEntry extends ListEntry {
 	//? if <=1.21.8 {
 	/*@Override
 	public void render(GuiGraphicsExtractor graphics, int index, int top, int left, int width, int height, int mouseX, int mouseY, boolean hovering, float partialTick) {
-		generalRender(graphics, mouseX, mouseY, hovering, partialTick, left, top, height, width, left + width, top + height);
+		generalRender(graphics, 0, 0, hovering, 0.0F, left, top, height, width, left + width, top + height);
 	}
 	*///? } else {
 	@Override
-	//~ if >26 renderContent -> extractContent
-	public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean isHovering, float partialTick) {
-		generalRender(graphics, mouseX, mouseY, isHovering, partialTick, this.getContentX(), this.getContentY(), this.getContentHeight(), this.getContentWidth(), this.getContentRight(), this.getContentBottom());
+	public void extractContent(GuiGraphicsExtractor graphics, boolean isHovering) {
+		generalRender(graphics, 0, 0, isHovering, 0.0F, this.getContentX(), this.getContentY(), this.getContentHeight(), this.getContentWidth(), this.getContentRight(), this.getContentBottom());
 	}
 	//? }
 
@@ -115,15 +114,13 @@ public class MusicEntry extends ListEntry {
 		this.playButton.setY(contentY + contentHeight / 2 - this.playButton.getHeight() / 2);
 		this.playButton.active = !isPlaying && shouldRenderButton && !Helper.isVolumeZero();
 		this.playButton.visible = !isPlaying && shouldRenderButton;
-		//~ if >26 render -> extractRenderState
-		this.playButton.extractRenderState(graphics, mouseX, mouseY, partialTick);
+		this.playButton.extractRenderState(graphics);
 
 		this.stopButton.setX(contentRight - this.stopButton.getWidth() - 4);
 		this.stopButton.setY(contentY + contentHeight / 2 - this.stopButton.getHeight() / 2);
 		this.stopButton.active = isPlaying && shouldRenderButton;
 		this.stopButton.visible = isPlaying && shouldRenderButton;
-		//~ if >26 render -> extractRenderState
-		this.stopButton.extractRenderState(graphics, mouseX, mouseY, partialTick);
+		this.stopButton.extractRenderState(graphics);
 	}
 
 	private boolean isPlaying() {

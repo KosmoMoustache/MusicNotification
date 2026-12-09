@@ -101,7 +101,7 @@ public class MusicToast implements Toast {
 			fullWidthScale = (this.width() - a) - padding;
 		}
 
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED,BACKGROUND_SPRITE, fullWidthScale, 0, this.width() - fullWidthScale, this.height());
+		graphics.blitSprite(GuiPipeline.TEXTURED,BACKGROUND_SPRITE, fullWidthScale, 0, this.width() - fullWidthScale, this.height());
 
 		if (Config.options().ROTATE_ALBUM_COVER && content.getAlbumCover().canBeAnimated()) {
 			renderAnimatedAlbumCover(graphics, fullWidthScale,6, 6, rotation);

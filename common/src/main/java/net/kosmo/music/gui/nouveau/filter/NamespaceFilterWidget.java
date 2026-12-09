@@ -74,11 +74,10 @@ public class NamespaceFilterWidget extends AbstractContainerWidget {
 
 	@Override
 		//~ if >26 renderWidget -> extractWidgetRenderState
-	protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+	protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
 		this.layoutSlots();
 		for (AbstractWidget child : this.children) {
-			//~ if >26 render -> extractRenderState
-			child.extractRenderState(graphics, mouseX, mouseY, a);
+			child.extractRenderState(graphics);
 		}
 	}
 

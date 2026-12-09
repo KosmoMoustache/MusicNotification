@@ -27,7 +27,7 @@ import java.util.Locale;
 //? if >=1.21.2 <1.21.6 {
 /*import net.minecraft.client.renderer.RenderType;
 *///? } elif >=1.21.6 {
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
  //?}
 
 public class JukeboxScreen extends Screen {
@@ -169,25 +169,20 @@ public class JukeboxScreen extends Screen {
 	}
 
 	@Override
-		//~ if >26 renderBackground -> extractBackground {
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		super.extractBackground(graphics, mouseX, mouseY, partialTick);
-		//~}
+	public void extractBackground(GuiGraphicsExtractor graphics) {
+		super.extractBackground(graphics);
 		int i = this.marginX() + 3;
 
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, BACKGROUND_TEXTURE, i, 64, 236, this.getScreenHeight() + (Config.options().WIP_NAMESPACE_FILTER ? 24 : 16));
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SEARCH_ICON_TEXTURE, i + 10, (Config.options().WIP_NAMESPACE_FILTER ? 96 : 76), 12, 12);
+		graphics.blitSprite(GuiPipeline.TEXTURED, BACKGROUND_TEXTURE, i, 64, 236, this.getScreenHeight() + (Config.options().WIP_NAMESPACE_FILTER ? 24 : 16));
+		graphics.blitSprite(GuiPipeline.TEXTURED, SEARCH_ICON_TEXTURE, i + 10, (Config.options().WIP_NAMESPACE_FILTER ? 96 : 76), 12, 12);
 	}
 
 	@Override
-		//~ if >26 render -> extractRenderState {
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-		super.extractRenderState(graphics, mouseX, mouseY, delta);
-		//~}
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		super.extractRenderState(graphics);
 
 		if (!this.soundList.isEmpty()) {
-			//~ if >26 render -> extractRenderState
-			this.soundList.extractRenderState(graphics, mouseX, mouseY, delta);
+			this.soundList.extractRenderState(graphics);
 		} else if (!this.searchBox.getValue().isEmpty()) {
 			//~ if >26 drawCenteredString -> centeredText
 			graphics.centeredText(this.minecraft.font, EMPTY_SEARCH_TEXT, this.width / 2, (72 + this.listEnd()) / 2, CommonColors.WHITE);

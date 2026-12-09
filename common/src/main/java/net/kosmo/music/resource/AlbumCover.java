@@ -11,7 +11,7 @@ import org.jetbrains.annotations.Nullable;
 //? if >=1.21.2 && <1.21.6 {
 /*import net.minecraft.client.renderer.RenderType;
 *///? } elif >=1.21.6 {
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 //?}
 
 public class AlbumCover {
@@ -110,7 +110,7 @@ public class AlbumCover {
 		}
 
 		public void drawCover(GuiGraphicsExtractor graphics, int x, int y, int width, int height) {
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y, width, height);
+			graphics.blitSprite(GuiPipeline.TEXTURED, sprite, x, y, width, height);
 		}
 	}
 

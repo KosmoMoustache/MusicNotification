@@ -56,7 +56,7 @@ public abstract class AbstractJukeboxEntryContainerWidget extends AbstractContai
 	}
 
 	@Override
-	protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+	protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
 		if (this.getY() + this.getHeight() < this.scrollableLayout.getY()
 			|| this.getY() > this.scrollableLayout.getY() + this.scrollableLayout.getHeight()) {
 			return;

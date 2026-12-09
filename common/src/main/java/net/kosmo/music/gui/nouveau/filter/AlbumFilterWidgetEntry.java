@@ -64,7 +64,7 @@ public class AlbumFilterWidgetEntry extends AbstractContainerWidget {
 	}
 
 	@Override
-	protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+	protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
 		// Divider
 		graphics.fill(this.getX(), this.getY() + this.getHeight() - 2, this.getRight(), this.getY() + this.getHeight(), CommonColors.DARK_GRAY);
 
@@ -76,13 +76,13 @@ public class AlbumFilterWidgetEntry extends AbstractContainerWidget {
 		}
 
 		this.albumCoverWidget.setPosition(this.getX() + 4, this.getY() + (this.getHeight() - this.albumCoverWidget.getHeight()) / 2 - 1);
-		this.albumCoverWidget.extractRenderState(graphics, mouseX, mouseY, a);
+		this.albumCoverWidget.extractRenderState(graphics);
 
 		this.albumNameWidget.setPosition(
 			this.albumCoverWidget.getX() + this.albumCoverWidget.getWidth() + 4,
 			this.getY() + (this.getHeight() - this.albumNameWidget.getHeight()) / 2
 		);
-		this.albumNameWidget.extractRenderState(graphics, mouseX, mouseY, a);
+		this.albumNameWidget.extractRenderState(graphics);
 	}
 
 	@Override
