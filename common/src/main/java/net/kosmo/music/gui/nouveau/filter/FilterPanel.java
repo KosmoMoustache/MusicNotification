@@ -148,7 +148,7 @@ public class FilterPanel {
 		this.scrollableLayout.setMaxHeight(scrollableHeight);
 	}
 
-	public void extractBackground(GuiGraphicsExtractor graphics) {
+	public void fillBackground(GuiGraphicsExtractor graphics) {
 		graphics.fill(this.layout.getX(), this.layout.getY(), this.layout.getX() + this.layout.getWidth(), this.layout.getY() + this.layout.getHeight(), BACKGROUND_COLOR);
 	}
 

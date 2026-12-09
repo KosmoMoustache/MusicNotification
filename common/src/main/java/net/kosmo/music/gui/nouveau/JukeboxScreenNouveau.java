@@ -194,7 +194,7 @@ public class JukeboxScreenNouveau extends Screen {
 		);
 
 		if (this.filterPanel.isVisible()) {
-			this.filterPanel.extractBackground(graphics);
+			this.filterPanel.fillBackground(graphics);
 		}
 	}
 
