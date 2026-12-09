@@ -6,7 +6,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.WidgetSprites;
-//? >=1.21.2 && <1.21.6 {
+//? if >=1.21.2 <1.21.6 {
 /*import net.minecraft.client.renderer.RenderType;
  *///? } elif >=1.21.6 {
 import net.minecraft.client.renderer.RenderPipelines;

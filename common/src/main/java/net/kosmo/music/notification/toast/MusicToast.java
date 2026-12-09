@@ -15,13 +15,13 @@ import org.jetbrains.annotations.NotNull;
 //? 1.21.1 {
 /*import net.minecraft.client.Minecraft;
 *///? }
-//? >=1.21.2 {
+//? if >=1.21.2 {
 import net.kosmo.music.Helper;
  //?}
-//? <1.21.6 {
+//? if <1.21.6 {
 /*import org.joml.Quaternionf;
 *///?}
-//? >=1.21.2 && <1.21.6 {
+//? if >=1.21.2 <1.21.6 {
 /*import net.minecraft.client.renderer.RenderType;
  *///? } elif >=1.21.6 {
 import net.minecraft.client.renderer.RenderPipelines;

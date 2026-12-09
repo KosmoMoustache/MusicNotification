@@ -24,7 +24,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Collection;
 import java.util.Locale;
 
-//? >=1.21.2 && <1.21.6 {
+//? if >=1.21.2 <1.21.6 {
 /*import net.minecraft.client.renderer.RenderType;
 *///? } elif >=1.21.6 {
 import net.minecraft.client.renderer.RenderPipelines;

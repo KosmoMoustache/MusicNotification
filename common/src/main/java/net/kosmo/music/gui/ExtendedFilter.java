@@ -106,7 +106,7 @@ public class ExtendedFilter extends MeAbstractContainerWidget {
 	public void setSelectedPillIndex(int index) {
 		this.pillIndex = index;
 		this.pills.forEach(pill -> pill.setFocused(false));
-		this.pills.get(this.pillIndex).onPress(/*? >=1.21.10 {*/null/*?} else {*//*?}*/);
+		this.pills.get(this.pillIndex).onPress(/*? if >=1.21.10 {*/null/*?} else {*//*?}*/);
 	}
 
 	@Override
