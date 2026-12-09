@@ -21,8 +21,8 @@ public class JukeboxTabButton extends TabButton {
 		Identifier.withDefaultNamespace("friends/button_highlighted")
 	);
 
-	public JukeboxTabButton(TabManager tabManager, Tab tab, int width, int height) {
-		super(tabManager, tab, width, height);
+	public JukeboxTabButton(TabManager tabManager, Tab tab, int width, int height, Component label) {
+		super(tabManager, tab, width, height/*? if >=26.4 {*/,label/*?} else {*//*?}*/);
 	}
 
 	@Override

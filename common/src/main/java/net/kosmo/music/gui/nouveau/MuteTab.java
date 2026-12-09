@@ -7,6 +7,8 @@ import net.minecraft.network.chat.Component;
 import java.util.List;
 
 public class MuteTab extends AbstractJukeboxTab {
+	public static final Component TAB_TITLE = Component.translatable("gui.musicnotification.jukebox.mute.title");
+
 	MuteTab(Minecraft minecraft, JukeboxScreenNouveau screen, int width, int height) {
 		super(minecraft, screen, width, height);
 	}
@@ -21,10 +23,12 @@ public class MuteTab extends AbstractJukeboxTab {
 		return Component.translatable("gui.musicnotification.jukebox.mute.empty");
 	}
 
-	@Override
+	//? if <26.4 {
+	/*@Override
 	public Component getTabTitle() {
-		return Component.translatable("gui.musicnotification.jukebox.mute.title");
+		return TAB_TITLE;
 	}
+	*///? }
 
 	@Override
 	public Component getTabExtraNarration() {

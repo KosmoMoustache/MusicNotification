@@ -108,10 +108,10 @@ public class JukeboxScreenNouveau extends Screen {
 		int tabWidth = getOverlayWidth() / visibleTabs;
 
 
-		TabNavigationBar.Builder builder = TabNavigationBar.builder(this.tabManager, 0/*? >=26.2 {*/, 0, getOverlayWidth(), 20/*?} else {*//*?}*/)
+		TabNavigationBar.Builder builder = TabNavigationBar.builder(this.tabManager, 0/*? if >=26.2 {*/, 0, getOverlayWidth(), 20/*?} else {*//*?}*/)
 			//? if >=26.2 {
-			.addTab(new JukeboxTabButton(this.tabManager, this.homeTab, tabWidth, 20), homeTab)
-			.addTab(new JukeboxTabButton(this.tabManager, this.historyTab, tabWidth, 20), historyTab);
+			.addTab(new JukeboxTabButton(this.tabManager, this.homeTab, tabWidth, 20, HomeTab.TAB_TITLE), homeTab)
+			.addTab(new JukeboxTabButton(this.tabManager, this.historyTab, tabWidth, 20, HistoryTab.TAB_TITLE), historyTab);
 		//?} else {
 		/*.addTabs(homeTab, historyTab);
 		 *///?}
@@ -119,14 +119,14 @@ public class JukeboxScreenNouveau extends Screen {
 
 		if (showMute) {
 			//? if >=26.2 {
-			builder.addTab(new JukeboxTabButton(this.tabManager, this.muteTab, tabWidth, 20), muteTab);
+			builder.addTab(new JukeboxTabButton(this.tabManager, this.muteTab, tabWidth, 20, MuteTab.TAB_TITLE), muteTab);
 			//?} else {
 			/*builder.addTabs(muteTab);
 			 *///?}
 		}
 		if (showDebug) {
 			//? if >=26.2 {
-			builder.addTab(new JukeboxTabButton(this.tabManager, this.debugTab, tabWidth, 20), debugTab);
+			builder.addTab(new JukeboxTabButton(this.tabManager, this.debugTab, tabWidth, 20, DebugTab.TAB_TITLE), debugTab);
 			//?} else {
 			/*builder.addTabs(debugTab);
 			 *///?}
