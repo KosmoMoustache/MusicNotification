@@ -50,11 +50,11 @@ public class SoundEntry extends AbstractJukeboxEntryContainerWidget {
 	}
 
 	@Override
-	protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-		super.extractWidgetRenderState(graphics, mouseX, mouseY, a);
+	protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+		super.extractWidgetRenderState(graphics);
 
 		this.layout.setPosition(this.getX() + 4, this.getY() + (this.getHeight() - this.layout.getHeight()) / 2);
-		this.layout.visitWidgets(child -> child.extractRenderState(graphics, mouseX, mouseY, a));
+		this.layout.visitWidgets(child -> child.extractRenderState(graphics));
 	}
 
 	@Override

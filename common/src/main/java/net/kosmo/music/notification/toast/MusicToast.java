@@ -15,16 +15,16 @@ import org.jetbrains.annotations.NotNull;
 //? 1.21.1 {
 /*import net.minecraft.client.Minecraft;
 *///? }
-//? >=1.21.2 {
+//? if >=1.21.2 {
 import net.kosmo.music.Helper;
  //?}
-//? <1.21.6 {
+//? if <1.21.6 {
 /*import org.joml.Quaternionf;
 *///?}
-//? >=1.21.2 && <1.21.6 {
+//? if >=1.21.2 <1.21.6 {
 /*import net.minecraft.client.renderer.RenderType;
  *///? } elif >=1.21.6 {
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 //?}
 
 public class MusicToast implements Toast {
@@ -101,7 +101,7 @@ public class MusicToast implements Toast {
 			fullWidthScale = (this.width() - a) - padding;
 		}
 
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED,BACKGROUND_SPRITE, fullWidthScale, 0, this.width() - fullWidthScale, this.height());
+		graphics.blitSprite(GuiPipeline.TEXTURED,BACKGROUND_SPRITE, fullWidthScale, 0, this.width() - fullWidthScale, this.height());
 
 		if (Config.options().ROTATE_ALBUM_COVER && content.getAlbumCover().canBeAnimated()) {
 			renderAnimatedAlbumCover(graphics, fullWidthScale,6, 6, rotation);

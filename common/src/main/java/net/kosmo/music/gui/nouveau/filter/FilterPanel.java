@@ -1,6 +1,7 @@
 //? if >=26.2 {
 package net.kosmo.music.gui.nouveau.filter;
 
+import net.kosmo.music.util.WidgetHelper;
 import net.kosmo.music.config.Config;
 import net.kosmo.music.gui.nouveau.JukeboxScreenNouveau;
 import net.kosmo.music.resource.TrackData;
@@ -147,7 +148,7 @@ public class FilterPanel {
 		this.scrollableLayout.setMaxHeight(scrollableHeight);
 	}
 
-	public void extractBackground(GuiGraphicsExtractor graphics) {
+	public void fillBackground(GuiGraphicsExtractor graphics) {
 		graphics.fill(this.layout.getX(), this.layout.getY(), this.layout.getX() + this.layout.getWidth(), this.layout.getY() + this.layout.getHeight(), BACKGROUND_COLOR);
 	}
 
@@ -157,8 +158,8 @@ public class FilterPanel {
 
 	public void setVisible(boolean visible) {
 		this.visible = visible;
-		this.layout.visitWidgets(widget -> widget.visible = visible);
-		this.namespaceFilter.visible = visible && Config.options().WIP_NAMESPACE_FILTER;
+		this.layout.visitWidgets(widget -> WidgetHelper.setVisible(widget, visible));
+		WidgetHelper.setVisible(this.namespaceFilter, visible && Config.options().WIP_NAMESPACE_FILTER);
 	}
 
 	public void refresh() {

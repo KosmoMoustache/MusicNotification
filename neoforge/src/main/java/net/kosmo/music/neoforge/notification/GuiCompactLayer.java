@@ -1,13 +1,16 @@
 package net.kosmo.music.neoforge.notification;
 
 import net.kosmo.music.notification.CompactNotification;
-import net.minecraft.client.DeltaTracker;
+
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 //? if >=1.21.6 {
 import net.neoforged.neoforge.client.gui.GuiLayer;
 //? } else {
 /*import net.minecraft.client.gui.LayeredDraw;
+*///? }
+//? if <26.4 {
+/*import net.minecraft.client.DeltaTracker;
 *///? }
 import org.jetbrains.annotations.NotNull;
 
@@ -41,7 +44,7 @@ public class GuiCompactLayer implements GuiLayer {
 	}
 
 	@Override
-	public void render(@NotNull GuiGraphicsExtractor graphics, @NotNull DeltaTracker deltaTracker) {
-		CompactNotification.render(graphics, deltaTracker, this.message, this.time);
+	public void render(@NotNull GuiGraphicsExtractor graphics/*? if >=26.4 {*//*?} else {*//*, @NotNull DeltaTracker deltaTracker*//*?}*/) {
+		CompactNotification.render(graphics, /*? if >=26.4 {*/graphics.deltaTracker()/*?} else {*//*deltaTracker*//*?}*/, this.message, this.time);
 	}
 }

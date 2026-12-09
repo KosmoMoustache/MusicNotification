@@ -106,14 +106,13 @@ public class ExtendedFilter extends MeAbstractContainerWidget {
 	public void setSelectedPillIndex(int index) {
 		this.pillIndex = index;
 		this.pills.forEach(pill -> pill.setFocused(false));
-		this.pills.get(this.pillIndex).onPress(/*? >=1.21.10 {*/null/*?} else {*//*?}*/);
+		this.pills.get(this.pillIndex).onPress(/*? if >=1.21.10 {*/null/*?} else {*//*?}*/);
 	}
 
 	@Override
 	//~ if >26 renderWidget -> extractWidgetRenderState
-	protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-		//~ if >=26 render -> extractRenderState
-		this.children.forEach(widget -> widget.extractRenderState(graphics, mouseX, mouseY, delta));
+	protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+		this.children.forEach(widget -> widget.extractRenderState(graphics));
 	}
 
 	@Override

@@ -1,6 +1,7 @@
 //? if >=26.2 {
 package net.kosmo.music.gui.nouveau;
 
+import net.kosmo.music.MusicNotificationClient;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ActiveTextCollector;
 import net.minecraft.client.gui.Font;
@@ -9,26 +10,27 @@ import net.minecraft.client.gui.components.TabButton;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.components.tabs.Tab;
 import net.minecraft.client.gui.components.tabs.TabManager;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
 
 public class JukeboxTabButton extends TabButton {
 	private final WidgetSprites sprites = new WidgetSprites(
-		Identifier.withDefaultNamespace("friends/button"),
-		Identifier.withDefaultNamespace("friends/button_disabled"),
-		Identifier.withDefaultNamespace("friends/button_highlighted"),
-		Identifier.withDefaultNamespace("friends/button_highlighted")
+		Identifier.fromNamespaceAndPath(MusicNotificationClient.MOD_ID, "jukebox/tab_selected"),
+		Identifier.fromNamespaceAndPath(MusicNotificationClient.MOD_ID, "jukebox/tab"),
+		Identifier.fromNamespaceAndPath(MusicNotificationClient.MOD_ID, "jukebox/tab_focused"),
+		Identifier.fromNamespaceAndPath(MusicNotificationClient.MOD_ID, "jukebox/tab_highlighted")
 	);
 
-	public JukeboxTabButton(TabManager tabManager, Tab tab, int width, int height) {
-		super(tabManager, tab, width, height);
+	public JukeboxTabButton(TabManager tabManager, Tab tab, int width, int height, Component label) {
+		super(tabManager, tab, width, height/*? if >=26.4 {*/,label/*?} else {*//*?}*/);
 	}
 
 	@Override
-	public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED,
-			this.sprites.get(this.isSelected(), this.isHoveredOrFocused()), this.getX(), this.getY(), this.width, this.height
+	public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+		graphics.blitSprite(GuiPipeline.TEXTURED,
+			this.sprites.get(this.isSelected(), this.isHovered() || this.isFocused()), this.getX(), this.getY(), this.width, this.height
 		);
 		Font font = Minecraft.getInstance().font;
 		int underlineColor = this.active ? -1 : -6250336;

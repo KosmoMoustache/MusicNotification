@@ -37,8 +37,8 @@ public abstract class MixinHud implements GuiAccessor {
 			target = "Lnet/minecraft/client/gui/Hud;extractSubtitleOverlay(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Z)V", ordinal = 0
 		)
 	)
-	private void musicNotification$renderSubtitleOverlayInject(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
-		CompactNotification.render(graphics, deltaTracker, musicnotification$compact$message, musicnotification$compact$time);
+	private void musicNotification$renderSubtitleOverlayInject(GuiGraphicsExtractor graphics/*? if <26.4 {*//*,DeltaTracker deltaTracker*//*?} else {*//*?}*/, CallbackInfo ci) {
+		CompactNotification.render(graphics,/*? if <26.4 {*//*deltaTracker*//*?} else {*/graphics.deltaTracker()/*?}*/, musicnotification$compact$message, musicnotification$compact$time);
 	}
 
 	@Override

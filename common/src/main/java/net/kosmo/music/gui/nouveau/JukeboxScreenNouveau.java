@@ -1,6 +1,7 @@
 //? if >=26.2 {
 package net.kosmo.music.gui.nouveau;
 
+import net.kosmo.music.util.WidgetHelper;
 import net.kosmo.music.MusicNotificationClient;
 import net.kosmo.music.TrackHistory;
 import net.kosmo.music.config.Config;
@@ -16,7 +17,7 @@ import net.minecraft.client.gui.layouts.FrameLayout;
 import net.minecraft.client.gui.layouts.LinearLayout;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.options.SoundOptionsScreen;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundSource;
@@ -66,7 +67,7 @@ public class JukeboxScreenNouveau extends Screen {
 			TrackHistory.getInstance().clear();
 			this.refreshLists();
 		}).bounds(10, 10, this.font.width(CLEAR_HISTORY) + 8, 20).build());
-		this.clearHistoryButton.visible = false;
+		WidgetHelper.setVisible(this.clearHistoryButton, false);
 
 		this.stopSoundButton = this.addRenderableWidget(Button.builder(STOP_SOUND_BUTTON, button -> {
 			if (this.minecraft.options.getSoundSourceVolume(SoundSource.MASTER) == 0f || this.minecraft.options.getSoundSourceVolume(SoundSource.MUSIC) == 0f) {
@@ -107,10 +108,10 @@ public class JukeboxScreenNouveau extends Screen {
 		int tabWidth = getOverlayWidth() / visibleTabs;
 
 
-		TabNavigationBar.Builder builder = TabNavigationBar.builder(this.tabManager, 0/*? >=26.2 {*/, 0, getOverlayWidth(), 20/*?} else {*//*?}*/)
+		TabNavigationBar.Builder builder = TabNavigationBar.builder(this.tabManager, 0/*? if >=26.2 {*/, 0, getOverlayWidth(), 20/*?} else {*//*?}*/)
 			//? if >=26.2 {
-			.addTab(new JukeboxTabButton(this.tabManager, this.homeTab, tabWidth, 20), homeTab)
-			.addTab(new JukeboxTabButton(this.tabManager, this.historyTab, tabWidth, 20), historyTab);
+			.addTab(new JukeboxTabButton(this.tabManager, this.homeTab, tabWidth, 20, HomeTab.TAB_TITLE), homeTab)
+			.addTab(new JukeboxTabButton(this.tabManager, this.historyTab, tabWidth, 20, HistoryTab.TAB_TITLE), historyTab);
 		//?} else {
 		/*.addTabs(homeTab, historyTab);
 		 *///?}
@@ -118,14 +119,14 @@ public class JukeboxScreenNouveau extends Screen {
 
 		if (showMute) {
 			//? if >=26.2 {
-			builder.addTab(new JukeboxTabButton(this.tabManager, this.muteTab, tabWidth, 20), muteTab);
+			builder.addTab(new JukeboxTabButton(this.tabManager, this.muteTab, tabWidth, 20, MuteTab.TAB_TITLE), muteTab);
 			//?} else {
 			/*builder.addTabs(muteTab);
 			 *///?}
 		}
 		if (showDebug) {
 			//? if >=26.2 {
-			builder.addTab(new JukeboxTabButton(this.tabManager, this.debugTab, tabWidth, 20), debugTab);
+			builder.addTab(new JukeboxTabButton(this.tabManager, this.debugTab, tabWidth, 20, DebugTab.TAB_TITLE), debugTab);
 			//?} else {
 			/*builder.addTabs(debugTab);
 			 *///?}
@@ -182,9 +183,9 @@ public class JukeboxScreenNouveau extends Screen {
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-		super.extractBackground(graphics, mouseX, mouseY, a);
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED,
+	public void extractBackground(GuiGraphicsExtractor graphics) {
+		super.extractBackground(graphics);
+		graphics.blitSprite(GuiPipeline.TEXTURED,
 			BACKGROUND_SPRITE,
 			this.layout.getX() - 8,
 			this.layout.getY() - 8,
@@ -193,7 +194,7 @@ public class JukeboxScreenNouveau extends Screen {
 		);
 
 		if (this.filterPanel.isVisible()) {
-			this.filterPanel.extractBackground(graphics);
+			this.filterPanel.fillBackground(graphics);
 		}
 	}
 
@@ -214,7 +215,7 @@ public class JukeboxScreenNouveau extends Screen {
 	}
 
 	private void conditionalVisibility(Tab tab) {
-		this.clearHistoryButton.visible = tab instanceof HistoryTab;
+		WidgetHelper.setVisible(this.clearHistoryButton, tab instanceof HistoryTab);
 		this.filterPanel.setVisible(tab instanceof HomeTab && this.minecraft.getWindow().getGuiScaledWidth() / 2 > OVERLAY_WIDTH / 2 + FILTER_WIDTH + 16 && Config.options().SHOW_FILTER_PANEL);
 	}
 

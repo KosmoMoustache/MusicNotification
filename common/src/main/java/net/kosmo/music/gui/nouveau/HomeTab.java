@@ -10,6 +10,7 @@ import java.util.List;
 
 
 public class HomeTab extends AbstractJukeboxTab {
+	public static final Component TAB_TITLE = Component.translatable("gui.musicnotification.jukebox.home.title");
 	HomeTab(Minecraft minecraft, JukeboxScreenNouveau screen, int width, int height) {
 		super(minecraft, screen, width, height);
 	}
@@ -19,10 +20,12 @@ public class HomeTab extends AbstractJukeboxTab {
 		return buildTrackEntries(TrackDataManager.getInstance().tracks.values());
 	}
 
-	@Override
+	//? if <26.4 {
+	/*@Override
 	public @NonNull Component getTabTitle() {
-		return Component.translatable("gui.musicnotification.jukebox.home.title");
+		return TAB_TITLE;
 	}
+	*///? }
 
 	@Override
 	public @NonNull Component getTabExtraNarration() {

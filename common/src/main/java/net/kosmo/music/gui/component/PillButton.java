@@ -1,21 +1,20 @@
-//~ extract_contents
 package net.kosmo.music.gui.component;
 
 import net.kosmo.music.MusicNotificationClient;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.WidgetSprites;
-//? >=1.21.2 && <1.21.6 {
+//? if <1.21.11 {
+/*import net.minecraft.client.Minecraft;
+*///? }
+//? if >=1.21.2 <1.21.6 {
 /*import net.minecraft.client.renderer.RenderType;
  *///? } elif >=1.21.6 {
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 //?}
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
-import net.minecraft.util.CommonColors;
-import net.minecraft.util.Mth;
 
 public class PillButton extends Button {
 	private static final WidgetSprites SPRITES = new WidgetSprites(Identifier.fromNamespaceAndPath(MusicNotificationClient.MOD_ID, "jukebox/namespace"), Identifier.fromNamespaceAndPath(MusicNotificationClient.MOD_ID, "jukebox/namespace_focused"));
@@ -32,10 +31,10 @@ public class PillButton extends Button {
 	}
 
 	@Override
-	protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+	protected void extractContents(GuiGraphicsExtractor graphics) {
 		boolean highlighted = this.selected || this.isHovered();
 		//? if >=1.21.4 {
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED,
+		graphics.blitSprite(GuiPipeline.TEXTURED,
 			SPRITES.get(this.isActive(), highlighted),
 			this.getX(),
 			this.getY(),
@@ -44,7 +43,7 @@ public class PillButton extends Button {
 			ARGB.white(this.alpha)
 		);
 		//? } else {
-		/*graphics.blitSprite(RenderPipelines.GUI_TEXTURED,
+		/*graphics.blitSprite(GuiPipeline.TEXTURED,
 			SPRITES.get(this.isActive(), highlighted),
 			this.getX(),
 			this.getY(),

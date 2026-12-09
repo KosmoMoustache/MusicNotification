@@ -18,12 +18,12 @@ public class SoundListener implements SoundEventListener {
 	public static final Logger LOGGER = LoggerFactory.getLogger("MusicNotification/SoundListener");
 
 	@Override
-	public void onPlaySound(SoundInstance soundInstance, WeighedSoundEvents weighedSoundEvents, float f1) {
+	public void onPlaySound(SoundInstance soundInstance, WeighedSoundEvents weighedSoundEvents, float range/*? if >=26.4 {*/,boolean soundEngineLoaded/*?} else {*//*?}*/) {
 		if (soundInstance.getSource() != SoundSource.MUSIC && soundInstance.getSource() != SoundSource.RECORDS) {
 			return;
 		}
 
-		Identifier soundEventLocation = soundInstance/*? >=1.21.11 {*/.getIdentifier()/*?} else {*//*.getLocation() *//*?}*/;
+		Identifier soundEventLocation = soundInstance/*? if >=1.21.11 {*/.getIdentifier()/*?} else {*//*.getLocation() *//*?}*/;
 		Identifier soundLocation = soundInstance.getSound().getLocation();
 
 		// Ignore sound from the ignore list

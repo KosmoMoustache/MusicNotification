@@ -56,7 +56,7 @@ public abstract class AbstractJukeboxEntryContainerWidget extends AbstractContai
 	}
 
 	@Override
-	protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+	protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
 		if (this.getY() + this.getHeight() < this.scrollableLayout.getY()
 			|| this.getY() > this.scrollableLayout.getY() + this.scrollableLayout.getHeight()) {
 			return;
@@ -64,7 +64,7 @@ public abstract class AbstractJukeboxEntryContainerWidget extends AbstractContai
 
 		graphics.fill(this.getX(), this.getY() + this.getHeight() - 2, this.getRight(), this.getY() + this.getHeight(), CommonColors.DARK_GRAY);
 
-		if (this.isHoveredOrFocused()) {
+		if (this.isHovered() || this.isFocused()) {
 			graphics.outline(this.getX(), this.getY(), this.getWidth(), this.getHeight() - 1, CommonColors.GRAY);
 			graphics.requestCursor(CursorTypes.POINTING_HAND);
 		}
