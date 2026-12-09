@@ -9,6 +9,7 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.sounds.SoundManager;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
 import org.slf4j.Logger;
 
 @SuppressWarnings("UnstableApiUsage")
@@ -62,6 +63,11 @@ final class SoundEventGameTests {
 			}));
 		}
 
+		context.runOnClient(client -> {
+			// 1.21.4: Sound engine won't start music at zero volume
+			client.options.getSoundSourceOptionInstance(SoundSource.MASTER).set(0.1);
+			client.options.getSoundSourceOptionInstance(SoundSource.MUSIC).set(0.1);
+		});
 		suite.run();
 		suite.result();
 	}
