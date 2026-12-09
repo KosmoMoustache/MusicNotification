@@ -8,7 +8,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import org.jetbrains.annotations.Nullable;
 
-//? if >=1.21.2 && <1.21.6 {
+//? if >=1.21.2 <1.21.6 {
 /*import net.minecraft.client.renderer.RenderType;
 *///? } elif >=1.21.6 {
 import net.minecraft.client.gui.GuiPipeline;

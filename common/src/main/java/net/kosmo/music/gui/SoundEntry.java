@@ -66,9 +66,8 @@ public class SoundEntry extends ListEntry {
 	}
 	*///? } else {
 	@Override
-	//~ if >26 renderContent -> extractContent
-	public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean isHovering, float partialTick) {
-		generalRender(graphics, mouseX, mouseY, isHovering, partialTick, this.getContentX(), this.getContentY(), this.getContentHeight(), this.getContentWidth(), this.getContentRight(), this.getContentBottom());
+	public void extractContent(GuiGraphicsExtractor graphics, boolean isHovering) {
+		generalRender(graphics, 0, 0, isHovering, 0.0F, this.getContentX(), this.getContentY(), this.getContentHeight(), this.getContentWidth(), this.getContentRight(), this.getContentBottom());
 	}
 	//? }
 

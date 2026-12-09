@@ -2,15 +2,15 @@
 package net.kosmo.music.gui.nouveau;
 
 import net.kosmo.music.Helper;
-import net.kosmo.music.MusicNotificationClient;
+//import net.kosmo.music.MusicNotificationClient;
 import net.kosmo.music.gui.component.AlbumCoverWidget;
-import net.kosmo.music.mixin.MusicManagerAccessor;
+//import net.kosmo.music.mixin.MusicManagerAccessor;
 import net.kosmo.music.resource.TrackData;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.ScrollableLayout;
 import net.minecraft.client.gui.components.StringWidget;
-import net.minecraft.client.resources.sounds.Sound;
+//import net.minecraft.client.resources.sounds.Sound;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
@@ -80,14 +80,14 @@ public class TrackEntry extends AbstractJukeboxEntryContainerWidget {
 	}
 
 	@Override
-	protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-		super.extractWidgetRenderState(graphics, mouseX, mouseY, a);
+	protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+		super.extractWidgetRenderState(graphics);
 
 		this.albumCoverWidget.setPosition(this.getX() + 4, this.getY() + (this.getHeight() - this.albumCoverWidget.getHeight()) / 2 - 1);
-		this.albumCoverWidget.extractRenderState(graphics, mouseX, mouseY, a);
+		this.albumCoverWidget.extractRenderState(graphics);
 
 		this.layout.setPosition(this.albumCoverWidget.getX() + this.albumCoverWidget.getWidth() + 4, this.getY() + (this.getHeight() - this.layout.getHeight()) / 2);
-		this.layout.visitWidgets(child -> child.extractRenderState(graphics, mouseX, mouseY, a));
+		this.layout.visitWidgets(child -> child.extractRenderState(graphics));
 	}
 
 	@Override

@@ -1,11 +1,12 @@
-//~ extract_contents
 package net.kosmo.music.gui.component;
 
 import net.kosmo.music.MusicNotificationClient;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.WidgetSprites;
+//? if <1.21.11 {
+/*import net.minecraft.client.Minecraft;
+*///? }
 //? if >=1.21.2 <1.21.6 {
 /*import net.minecraft.client.renderer.RenderType;
  *///? } elif >=1.21.6 {
@@ -14,8 +15,6 @@ import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
-import net.minecraft.util.CommonColors;
-import net.minecraft.util.Mth;
 
 public class PillButton extends Button {
 	private static final WidgetSprites SPRITES = new WidgetSprites(Identifier.fromNamespaceAndPath(MusicNotificationClient.MOD_ID, "jukebox/namespace"), Identifier.fromNamespaceAndPath(MusicNotificationClient.MOD_ID, "jukebox/namespace_focused"));

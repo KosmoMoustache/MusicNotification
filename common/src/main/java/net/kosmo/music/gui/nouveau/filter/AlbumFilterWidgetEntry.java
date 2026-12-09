@@ -68,10 +68,10 @@ public class AlbumFilterWidgetEntry extends AbstractContainerWidget {
 		// Divider
 		graphics.fill(this.getX(), this.getY() + this.getHeight() - 2, this.getRight(), this.getY() + this.getHeight(), CommonColors.DARK_GRAY);
 
-		if (this.isSelected() || this.isHoveredOrFocused()) {
+		if (this.isSelected() || this.isHovered() || this.isFocused()) {
 			graphics.outline(this.getX(), this.getY(), this.getWidth(), this.getHeight() - 1, CommonColors.WHITE);
 		}
-		if (this.isHoveredOrFocused()) {
+		if (this.isHovered() || this.isFocused()) {
 			graphics.requestCursor(CursorTypes.POINTING_HAND);
 		}
 
