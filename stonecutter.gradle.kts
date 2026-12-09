@@ -64,7 +64,6 @@ stonecutter {
 
 		replacements.string(current.parsed >= "26.0") {
 			replace("net.fabricmc.fabric.api.client.command.v2.ClientCommandManager", "net.fabricmc.fabric.api.client.command.v2.ClientCommands")
-			replace("ClientCommandManager", "ClientCommands")
 			replace("net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper", "net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper")
 			replace("KeyBindingHelper.registerKeyBinding", "KeyMappingHelper.registerKeyMapping")
 			replace("ResourceManagerHelper.registerBuiltinResourcePack", "ResourceLoader.registerBuiltinPack")

@@ -22,7 +22,8 @@ final class CommandGameTests {
 	}
 
 	private static void assertJukeboxSongCommand(Minecraft client, String id, boolean expectedResult) {
-		CommandDispatcher<FabricClientCommandSource> dispatcher = Objects.requireNonNull(ClientCommands.getActiveDispatcher(), "Client commands unavailable");
+		//~ if >=26.0 'ClientCommandManager' -> 'ClientCommands'
+		CommandDispatcher<FabricClientCommandSource> dispatcher = ClientCommands.getActiveDispatcher();
 		FabricClientCommandSource source = (FabricClientCommandSource) client.getConnection().getSuggestionsProvider();
 		try {
 			int result = dispatcher.execute("jukeboxsong " + id, source);
