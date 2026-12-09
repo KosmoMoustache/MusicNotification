@@ -129,3 +129,16 @@ tasks.register("runAllClientsParallel") {
 	}.mapNotNull { it.tasks.findByName("runClient") }
 	dependsOn(runClients)
 }
+
+tasks.register("runAllFabricGameTests") {
+	group = "verification"
+	description = "Run Fabric client GameTests for all configured versions that support them."
+	val gameTests = allprojects.filter {
+		it != rootProject &&
+			it.childProjects.isEmpty() &&
+			!it.projectDir.toPath().startsWith(rootProject.layout.projectDirectory.dir("common").asFile.toPath()) &&
+			!it.projectDir.toPath().startsWith(rootProject.layout.projectDirectory.dir("versions").asFile.toPath()) &&
+			it.path.startsWith(":fabric:") }
+		.mapNotNull { it.tasks.findByName("runClientGameTest") }
+	dependsOn(gameTests)
+}
