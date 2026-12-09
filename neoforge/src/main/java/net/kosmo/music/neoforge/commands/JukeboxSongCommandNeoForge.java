@@ -1,7 +1,9 @@
 package net.kosmo.music.neoforge.commands;
 
+import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -56,30 +58,23 @@ public class JukeboxSongCommandNeoForge {
 		commandDispatcher.register(Commands.literal("jukeboxsong").then(argumentBuilder));
 	}
 
-	public static int run(CommandSourceStack source, Identifier location) {
-		try {
-			//? if >1.21.1 {
-			//~ if >=26.4 'source.registryAccess()' -> 'source.getUnsidedLevel().registryAccess()'
-			Registry<JukeboxSong> r = source.getUnsidedLevel().registryAccess().lookupOrThrow(Registries.JUKEBOX_SONG);
-			Optional<Holder.Reference<JukeboxSong>> song = r.get(location);
-			//?} else {
-			/*Optional<Holder.Reference<JukeboxSong>> song = source.registryAccess().registryOrThrow(Registries.JUKEBOX_SONG).getHolder(location);
-			 *///?}
-			if (song.isPresent()) {
-				source.sendSuccess(() -> Component.translatable("commands.jukeboxsong.success", Component.translationArg(location),
-					song.get().value().comparatorOutput(),
-					song.get().value().description(),
-					song.get().value().lengthInSeconds(),
-					//~ if >1.21.1 'getLocation()' -> 'location()'
-					Component.translationArg(song.get().value().soundEvent().value().location())
-				), false);
-				return 0;
-			}
+	public static int run(CommandSourceStack source, Identifier location) throws CommandSyntaxException {
+		//? if >1.21.1 {
+		//~ if >=26.4 'source.registryAccess()' -> 'source.getUnsidedLevel().registryAccess()'
+		Registry<JukeboxSong> r = source.getUnsidedLevel().registryAccess().lookupOrThrow(Registries.JUKEBOX_SONG);
+		Optional<Holder.Reference<JukeboxSong>> song = r.get(location);
+		//?} else {
+		/*Optional<Holder.Reference<JukeboxSong>> song = source.registryAccess().registryOrThrow(Registries.JUKEBOX_SONG).getHolder(location);
+		 *///?}
+		if (song.isEmpty()) throw ERROR_NOT_FOUND.create(Component.translationArg(location));
 
-			throw ERROR_NOT_FOUND.create(Component.translationArg(location));
-		} catch (Exception e) {
-			source.sendFailure(Component.literal("Error searching jukebox songs: " + e.getMessage()));
-			return 0;
-		}
+		source.sendSuccess(() -> Component.translatable("commands.jukeboxsong.success", Component.translationArg(location),
+			song.get().value().comparatorOutput(),
+			song.get().value().description(),
+			song.get().value().lengthInSeconds(),
+			//~ if >1.21.1 'getLocation()' -> 'location()'
+			Component.translationArg(song.get().value().soundEvent().value().location())
+		), false);
+		return Command.SINGLE_SUCCESS;
 	}
 }

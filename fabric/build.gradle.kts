@@ -115,6 +115,15 @@ if (sc.current.parsed > "1.21.1") {
 			modId = "musicnotification-test"
 		}
 	}
+	afterEvaluate {
+		loom.runs.named("clientGameTest") {
+			val arguments = programArguments.get()
+			programArguments.set(arguments.filterIndexed { index, argument ->
+				argument != "--quickPlaySingleplayer" &&
+					(index == 0 || arguments[index - 1] != "--quickPlaySingleplayer")
+			})
+		}
+	}
 	tasks {
 		named<Test>("test") {
 			useJUnitPlatform()
@@ -122,6 +131,9 @@ if (sc.current.parsed > "1.21.1") {
 
 		named<Copy>("processGametestResources") {
 			duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+			from(rootProject.file("test/dp_musicnotification_test/data/custom_disc/jukebox_song/aria_math.json")) {
+				into("data/custom_disc/jukebox_song")
+			}
 		}
 	}
 }
