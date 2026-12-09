@@ -105,7 +105,7 @@ public class Config {
 		public static final boolean WIP_NAMESPACE_FILTER_DEFAULT = false;
 		public static final boolean SHOW_FILTER_PANEL_DEFAULT = true;
 		//? if music_frequency
-		// public static final MusicFrequency MUSIC_FREQUENCY_DEFAULT = MusicFrequency.DEFAULT;
+		//public static final MusicFrequency MUSIC_FREQUENCY_DEFAULT = MusicFrequency.DEFAULT;
 
 		public boolean COMPUTED_IS_DARK_MODE_ENABLED = COMPUTED_IS_DARK_MODE_ENABLED_DEFAULT;
 		public boolean SHOW_JUKEBOX_MENU_BUTTON = SHOW_JUKEBOX_MENU_BUTTON_DEFAULT;

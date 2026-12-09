@@ -24,7 +24,7 @@ import net.kosmo.music.Helper;
 //? if >=1.21.2 <1.21.6 {
 /*import net.minecraft.client.renderer.RenderType;
  *///? } elif >=1.21.6 {
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 //?}
 
 public class MusicToast implements Toast {
