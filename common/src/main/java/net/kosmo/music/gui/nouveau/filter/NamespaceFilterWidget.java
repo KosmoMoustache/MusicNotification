@@ -1,6 +1,7 @@
 //? if >=26.2 {
 package net.kosmo.music.gui.nouveau.filter;
 
+import net.kosmo.music.util.WidgetHelper;
 import net.kosmo.music.MusicNotificationClient;
 import net.kosmo.music.gui.component.PillButton;
 import net.kosmo.music.resource.TrackDataManager;
@@ -138,12 +139,12 @@ public class NamespaceFilterWidget extends AbstractContainerWidget {
 			PillButton pill = this.pills[slot];
 			if (slot < this.namespaces.size()) {
 				int index = this.indexAt(slot);
-				pill.visible = true;
+				WidgetHelper.setVisible(pill, true);
 				pill.active = true;
 				pill.setMessage(Component.literal(this.namespaces.get(index)));
 				pill.setSelected(this.highlighted && index == this.selectedIndex);
 			} else {
-				pill.visible = false;
+				WidgetHelper.setVisible(pill, false);
 			}
 		}
 		this.layoutSlots();

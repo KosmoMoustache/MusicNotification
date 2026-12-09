@@ -1,5 +1,6 @@
 package net.kosmo.music.gui;
 
+import net.kosmo.music.util.WidgetHelper;
 import net.kosmo.music.Helper;
 import net.kosmo.music.MusicNotificationClient;
 import net.kosmo.music.mixin.MusicManagerAccessor;
@@ -113,13 +114,13 @@ public class MusicEntry extends ListEntry {
 		this.playButton.setX(contentRight - this.playButton.getWidth() - 4);
 		this.playButton.setY(contentY + contentHeight / 2 - this.playButton.getHeight() / 2);
 		this.playButton.active = !isPlaying && shouldRenderButton && !Helper.isVolumeZero();
-		this.playButton.visible = !isPlaying && shouldRenderButton;
+		WidgetHelper.setVisible(this.playButton, !isPlaying && shouldRenderButton);
 		this.playButton.extractRenderState(graphics);
 
 		this.stopButton.setX(contentRight - this.stopButton.getWidth() - 4);
 		this.stopButton.setY(contentY + contentHeight / 2 - this.stopButton.getHeight() / 2);
 		this.stopButton.active = isPlaying && shouldRenderButton;
-		this.stopButton.visible = isPlaying && shouldRenderButton;
+		WidgetHelper.setVisible(this.stopButton, isPlaying && shouldRenderButton);
 		this.stopButton.extractRenderState(graphics);
 	}
 

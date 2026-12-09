@@ -1,6 +1,7 @@
 //? if >=26.2 {
 package net.kosmo.music.gui.nouveau;
 
+import net.kosmo.music.util.WidgetHelper;
 import net.kosmo.music.MusicNotificationClient;
 import net.kosmo.music.TrackHistory;
 import net.kosmo.music.config.Config;
@@ -66,7 +67,7 @@ public class JukeboxScreenNouveau extends Screen {
 			TrackHistory.getInstance().clear();
 			this.refreshLists();
 		}).bounds(10, 10, this.font.width(CLEAR_HISTORY) + 8, 20).build());
-		this.clearHistoryButton.visible = false;
+		WidgetHelper.setVisible(this.clearHistoryButton, false);
 
 		this.stopSoundButton = this.addRenderableWidget(Button.builder(STOP_SOUND_BUTTON, button -> {
 			if (this.minecraft.options.getSoundSourceVolume(SoundSource.MASTER) == 0f || this.minecraft.options.getSoundSourceVolume(SoundSource.MUSIC) == 0f) {
@@ -214,7 +215,7 @@ public class JukeboxScreenNouveau extends Screen {
 	}
 
 	private void conditionalVisibility(Tab tab) {
-		this.clearHistoryButton.visible = tab instanceof HistoryTab;
+		WidgetHelper.setVisible(this.clearHistoryButton, tab instanceof HistoryTab);
 		this.filterPanel.setVisible(tab instanceof HomeTab && this.minecraft.getWindow().getGuiScaledWidth() / 2 > OVERLAY_WIDTH / 2 + FILTER_WIDTH + 16 && Config.options().SHOW_FILTER_PANEL);
 	}
 

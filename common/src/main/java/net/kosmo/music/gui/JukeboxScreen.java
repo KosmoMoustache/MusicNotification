@@ -1,6 +1,7 @@
 package net.kosmo.music.gui;
 
 import com.google.common.collect.Lists;
+import net.kosmo.music.util.WidgetHelper;
 import net.kosmo.music.MusicNotificationClient;
 import net.kosmo.music.TrackHistory;
 import net.kosmo.music.config.Config;
@@ -87,7 +88,7 @@ public class JukeboxScreen extends Screen {
 		this.homeButton = this.addRenderableWidget(Button.builder(HOME_TAB_TITLE, button -> this.setCurrentTab(Tab.HOME)).bounds(rowLeft, 43, middle, 20).build());
 		this.historyButton = this.addRenderableWidget(Button.builder(HISTORY_TAB_TITLE, button -> this.setCurrentTab(Tab.HISTORY)).bounds(rowLeft + middle + 1, 43, middle, 20).build());
 		this.soundButton = this.addRenderableWidget(Button.builder(SOUND_TAB_TITLE, button -> this.setCurrentTab(Tab.SOUND)).bounds(rowRight - middle + 1, 43, middle, 20).build());
-		soundButton.visible = Config.options().DEBUG_MOD;
+		WidgetHelper.setVisible(soundButton, Config.options().DEBUG_MOD);
 
 		this.stopSoundButton = this.addRenderableWidget(Button.builder(STOP_SOUND_BUTTON, button -> {
 			if (this.minecraft.options.getSoundSourceVolume(SoundSource.MASTER) == 0f || this.minecraft.options.getSoundSourceVolume(SoundSource.MUSIC) == 0f) {
@@ -102,7 +103,7 @@ public class JukeboxScreen extends Screen {
 			TrackHistory.getInstance().clear();
 			this.setCurrentTab(Tab.HISTORY);
 		}).bounds(10, 10, this.font.width(CLEAR_HISTORY) + 8, 20).build());
-		this.clearHistoryButton.visible = false;
+		WidgetHelper.setVisible(this.clearHistoryButton, false);
 
 		this.extendedFilter = new ExtendedFilter(this, this.font, this.marginX() + 13, 73, 215, 15, EXTENDED_FILTER, this::onSearchChange);
 
@@ -202,7 +203,7 @@ public class JukeboxScreen extends Screen {
 		this.historyButton.setMessage(HISTORY_TAB_TITLE);
 		this.soundButton.setMessage(SOUND_TAB_TITLE);
 
-		this.clearHistoryButton.visible = false;
+		WidgetHelper.setVisible(this.clearHistoryButton, false);
 
 //		boolean listEmpty = false;
 		switch (currentTab) {
@@ -223,7 +224,7 @@ public class JukeboxScreen extends Screen {
 			}
 			case HISTORY: {
 				this.historyButton.setMessage(SELECTED_HISTORY_TAB_TITLE);
-				this.clearHistoryButton.visible = true;
+				WidgetHelper.setVisible(this.clearHistoryButton, true);
 				Collection<TrackData> col = TrackHistory.getInstance().getHistory();
 				//~ if >1.21.1 'getScrollAmount()' -> 'scrollAmount()'
 				this.soundList.update(col, this.soundList.scrollAmount());
