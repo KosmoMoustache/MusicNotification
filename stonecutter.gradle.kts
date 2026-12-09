@@ -5,7 +5,7 @@ plugins {
 	id("com.google.devtools.ksp") version "2.3.6" apply false
 	id("net.neoforged.moddev") version "2.0.148" apply false
 }
-stonecutter active "26.3" /* [SC] DO NOT EDIT */
+stonecutter active "26.4" /* [SC] DO NOT EDIT */
 
 stonecutter {
 	parameters {
@@ -14,15 +14,44 @@ stonecutter {
 		files.exclude("**/*.aw")
 		files.exclude("**/*.cfg")
 
+		val graphics = if (current.parsed > "26.0") "GuiGraphicsExtractor" else "GuiGraphics"
+		val widget = if (current.parsed > "26.0") "extractWidgetRenderState" else "renderWidget"
+		val render = if (current.parsed > "26.0") "extractRenderState" else "render"
+		val background = if (current.parsed > "26.0") "extractBackground" else "renderBackground"
+		val entryContent = if (current.parsed > "26.0") "extractContent" else "renderContent"
+		val buttonContent = when {
+			current.parsed >= "26.0" -> "extractContents"
+			current.parsed >= "1.21.11" -> "renderContents"
+			else -> "renderWidget"
+		}
+
+		replacements.string(current.parsed < "26.4") {
+			replace("extractWidgetRenderState(GuiGraphicsExtractor graphics)", "$widget($graphics graphics, int mouseX, int mouseY, float partialTick)")
+			replace("super.extractWidgetRenderState(graphics)", "super.$widget(graphics, mouseX, mouseY, partialTick)")
+			replace("extractContents(GuiGraphicsExtractor graphics)", "$buttonContent($graphics graphics, int mouseX, int mouseY, float partialTick)")
+			replace("extractContent(GuiGraphicsExtractor graphics, boolean isHovering)", "$entryContent($graphics graphics, int mouseX, int mouseY, boolean isHovering, float partialTick)")
+			replace("extractRenderState(GuiGraphicsExtractor graphics)", "$render($graphics graphics, int mouseX, int mouseY, float partialTick)")
+			replace(".extractRenderState(graphics)", ".$render(graphics, mouseX, mouseY, partialTick)")
+			replace("extractBackground(GuiGraphicsExtractor graphics)", "$background($graphics graphics, int mouseX, int mouseY, float partialTick)")
+			replace("super.extractBackground(graphics);", "super.$background(graphics, mouseX, mouseY, partialTick);")
+		}
+		replacements.string(current.parsed < "26.4") {
+			val pipeline = when {
+				current.parsed >= "1.21.6" -> "RenderPipelines.GUI_TEXTURED,"
+				current.parsed >= "1.21.2" -> "RenderType::guiTextured,"
+				else -> ""
+			}
+			replace("graphics.blitSprite(GuiPipeline.TEXTURED,", "graphics.blitSprite($pipeline")
+		}
+
 		replacements.string(current.parsed >= "1.21.2") {
 			replace("import net.minecraft.util.FastColor;", "import net.minecraft.util.ARGB;")
-			replace("graphics.blitSprite(", "graphics.blitSprite(RenderType::guiTextured,")
 			replace("FastColor.as8BitChannel", "ARGB.white")
 			replace("FastColor.ARGB32.color", "ARGB.color")
 			replace("ToastComponent", "ToastManager")
 		}
+
 		replacements.string(current.parsed >= "1.21.6") {
-			replace("graphics.blitSprite(RenderType::guiTextured,", "graphics.blitSprite(RenderPipelines.GUI_TEXTURED,")
 			replace("pushPose", "pushMatrix")
 			replace("popPose", "popMatrix")
 		}
@@ -30,16 +59,10 @@ stonecutter {
 		replacements.string(current.parsed >= "1.21.11") {
 			replace("net.minecraft.Util", "net.minecraft.util.Util")
 			replace("ResourceLocation", "Identifier")
+			replace("ResourceKey::location", "ResourceKey::identifier")
 		}
 
-		replacements.string(current.parsed >= "1.21.11", "extract_contents") {
-			replace("renderWidget", "renderContents")
-		}
-		replacements.string(current.parsed >= "26.0", "extract_contents") {
-			replace("renderContents", "extractContents")
-		}
-
-		replacements.string(current.parsed > "26.0") {
+		replacements.string(current.parsed >= "26.0") {
 			replace("net.fabricmc.fabric.api.client.command.v2.ClientCommandManager", "net.fabricmc.fabric.api.client.command.v2.ClientCommands")
 			replace("net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper", "net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper")
 			replace("KeyBindingHelper.registerKeyBinding", "KeyMappingHelper.registerKeyMapping")
@@ -55,7 +78,8 @@ stonecutter {
 			replace("Minecraft.getInstance().gui.setOverlayMessage", "Minecraft.getInstance().gui.hud.setOverlayMessage")
 			replace("getToastManager()", "gui.toastManager()")
 		}
-		replacements.string(current.parsed >= "26.3") {
+		replacements.string(current.parsed >= "26.4") {
+			replace("net.minecraft.client.renderer.RenderPipelines", "net.minecraft.client.gui.GuiPipeline")
 		}
 	}
 }
