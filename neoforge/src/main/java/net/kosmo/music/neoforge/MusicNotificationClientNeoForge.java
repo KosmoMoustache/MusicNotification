@@ -87,7 +87,8 @@ public class MusicNotificationClientNeoForge {
 	}
 	*///?}
 
-	void registerGuiCompactLayer(RegisterGuiLayersEvent event) {
+	//~ if >=26.4 'RegisterGuiLayersEvent' -> 'RegisterHudLayersEvent'
+	void registerGuiCompactLayer(RegisterHudLayersEvent event) {
 		event.registerBelowAll(Identifier.fromNamespaceAndPath(MusicNotificationClient.MOD_ID, "gui_notification_compact"), new GuiCompactLayer());
 	}
 }
