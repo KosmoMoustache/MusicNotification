@@ -21,7 +21,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
-## [3.5.0-pre] - TBD
+## [3.5.0] - 17/12/2026
+
+- Adds support for Minecraft 26.4
+
+## [3.5.0-pre] - 09/12/2026
 
 - Adds support for Minecraft 26.4
 
