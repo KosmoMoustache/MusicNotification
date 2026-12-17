@@ -18,7 +18,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(MusicManager.class)
-public class MixinMusicManager  /*? music_frequency {*//*implements MusicManagerExtension*//*?} else {*//*?}*/ {
+public class MixinMusicManager  /*? if music_frequency {*//*implements MusicManagerExtension*//*?} else {*//*?}*/ {
 	@Shadow
 	private SoundInstance currentMusic;
 	//? if music_frequency {
@@ -52,7 +52,7 @@ public class MixinMusicManager  /*? music_frequency {*//*implements MusicManager
 
 	public void setMinutesBetweenSongs(Config.Options.MusicFrequency musicFrequency) {
 		this.gameMusicFrequency = musicFrequency;
-		this.nextSongDelay = this.gameMusicFrequency.getNextSongDelay(this.minecraft.getSituationalMusic()/^? >=1.21.4 {^/.music()/^?} else {^//^?}^/, this.random);
+		this.nextSongDelay = this.gameMusicFrequency.getNextSongDelay(this.minecraft.getSituationalMusic()/^? if >=1.21.4 {^/.music()/^?} else {^//^?}^/, this.random);
 	}
 
 	@ModifyExpressionValue(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/Mth;nextInt(Lnet/minecraft/util/RandomSource;II)I", ordinal = 1))

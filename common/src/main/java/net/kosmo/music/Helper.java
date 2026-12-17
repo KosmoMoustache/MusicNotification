@@ -68,6 +68,6 @@ public class Helper {
 	}
 
 	public static SimpleSoundInstance forMusic(SoundEvent soundEvent) {
-		return SimpleSoundInstance.forMusic(soundEvent/*? >=1.21.6 && < 1.21.11 {*//*, 10*//*?} else {*/ /*?}*/);
+		return SimpleSoundInstance.forMusic(soundEvent/*? if >=1.21.6 <1.21.11 {*//*, 10*//*?} else {*/ /*?}*/);
 	}
 }

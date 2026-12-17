@@ -12,7 +12,7 @@ import net.minecraft.client.gui.components.toasts.ToastManager;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.CommonColors;
 import org.jetbrains.annotations.NotNull;
-//? 1.21.1 {
+//? if 1.21.1 {
 /*import net.minecraft.client.Minecraft;
 *///? }
 //? if >=1.21.2 {

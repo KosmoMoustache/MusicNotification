@@ -139,7 +139,7 @@ public class JukeboxScreenNouveau extends Screen {
 		this.filterPanel.setVisible(false);
 
 		this.contentLayout = this.layout.addChild(LinearLayout.vertical());
-		this.tabManager.setCurrentTab(this.homeTab, false/*? >=26.2 {*/, false/*?} else {*//*?}*/);
+		this.tabManager.setCurrentTab(this.homeTab, false/*? if >=26.2 {*/, false/*?} else {*//*?}*/);
 		this.layout.visitWidgets(this::addRenderableWidget);
 		this.repositionElements();
 	}
@@ -203,7 +203,7 @@ public class JukeboxScreenNouveau extends Screen {
 	 */
 	private void onSelectedTab(Tab tab) {
 		if (this.contentLayout != null) {
-			this.contentLayout.addChild(/*? >=26.2 {*/tab.getLayout()/*?} else {*//*((AbstractJukeboxTab) tab).getLayout()*//*?}*/);
+			this.contentLayout.addChild(/*? if >=26.2 {*/tab.getLayout()/*?} else {*//*((AbstractJukeboxTab) tab).getLayout()*//*?}*/);
 		}
 		// The search query is shared by the tabs that use TrackFilter: keep their search box in sync.
 		if (tab instanceof AbstractJukeboxTab jukeboxTab) {

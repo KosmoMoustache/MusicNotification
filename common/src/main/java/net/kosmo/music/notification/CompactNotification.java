@@ -34,7 +34,7 @@ public class CompactNotification extends Notification {
 
 			if (i > 0) {
 				graphics.pose().pushMatrix();
-				graphics.pose().translate(graphics.guiWidth(), graphics.guiHeight() - 8/*? >=1.21.6 {*//*?} else {*//*, 0*//*?}*/);
+				graphics.pose().translate(graphics.guiWidth(), graphics.guiHeight() - 8/*? if >=1.21.6 {*//*?} else {*//*, 0*//*?}*/);
 
 				int width = font.width(message);
 				int alpha = Config.options().STYLE_COMPACT_ALPHA;
