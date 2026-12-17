@@ -5,7 +5,7 @@ import net.kosmo.music.notification.CompactNotification;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 //? if >=1.21.6 {
-import net.neoforged.neoforge.client.gui.GuiLayer;
+import net.neoforged.neoforge.client.gui.HudLayer;
 //? } else {
 /*import net.minecraft.client.gui.LayeredDraw;
 *///? }
@@ -15,7 +15,8 @@ import net.neoforged.neoforge.client.gui.GuiLayer;
 import org.jetbrains.annotations.NotNull;
 
 //~ if >=1.21.6 'LayeredDraw.Layer' -> 'GuiLayer'
-public class GuiCompactLayer implements GuiLayer {
+//~ if >=26.4 'GuiLayer' -> 'HudLayer'
+public class GuiCompactLayer implements HudLayer {
 	private static GuiCompactLayer INSTANCE;
 
 	private Component message;

@@ -80,6 +80,7 @@ stonecutter {
 		}
 		replacements.string(current.parsed >= "26.4") {
 			replace("net.minecraft.client.renderer.RenderPipelines", "net.minecraft.client.gui.GuiPipeline")
+			replace("net.neoforged.neoforge.client.gui.GuiLayer", "net.neoforged.neoforge.client.gui.HudLayer")
 		}
 	}
 }
